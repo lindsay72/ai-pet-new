@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>桌面宠物</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="pet-container">
+    <div id="pet" class="idle">
+      <!-- 宠物身体 -->
+      <div class="pet-body">
+        <div class="pet-head">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="mouth"></div>
+        </div>
+        <div class="pet-ears">
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右键菜单 -->
+    <div id="context-menu" class="hidden">
+      <div class="menu-item" data-action="walk">走动</div>
+      <div class="menu-item" data-action="sleep">睡觉</div>
+      <div class="menu-item" data-action="play">玩耍</div>
+      <div class="menu-divider"></div>
+      <div class="menu-item" data-action="close">退出</div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

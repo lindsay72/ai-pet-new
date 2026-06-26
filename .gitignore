@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Build output
+build/
+dist/
+*.spec.bak
+
+# User data and secrets
+api_config.json
+pet_settings.json
+tasks.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local test artifacts
+screenshot_*.png
+test_screenshot.png

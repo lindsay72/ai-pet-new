@@ -1,0 +1,248 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 200px;
+  height: 200px;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+  cursor: default;
+  user-select: none;
+}
+
+#pet-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+#pet {
+  width: 120px;
+  height: 120px;
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  cursor: move;
+  -webkit-app-region: drag;
+  transform-origin: center center;
+}
+
+/* 宠物身体 */
+.pet-body {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.pet-head {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+  border-radius: 50%;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  animation: breathe 2s ease-in-out infinite;
+}
+
+.pet-ears {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  width: 80px;
+  height: 40px;
+}
+
+.ear {
+  width: 25px;
+  height: 35px;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+  border-radius: 50% 50% 0 0;
+  position: absolute;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.ear.left {
+  left: 5px;
+  transform: rotate(-15deg);
+  animation: ear-wiggle-left 3s ease-in-out infinite;
+}
+
+.ear.right {
+  right: 5px;
+  transform: rotate(15deg);
+  animation: ear-wiggle-right 3s ease-in-out infinite;
+}
+
+/* 眼睛 */
+.eye {
+  width: 12px;
+  height: 12px;
+  background: #333;
+  border-radius: 50%;
+  position: absolute;
+  top: 30px;
+  animation: blink 4s ease-in-out infinite;
+}
+
+.eye.left {
+  left: 20px;
+}
+
+.eye.right {
+  right: 20px;
+}
+
+/* 嘴巴 */
+.mouth {
+  width: 20px;
+  height: 10px;
+  border: 2px solid #333;
+  border-top: none;
+  border-radius: 0 0 20px 20px;
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 动画 */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes blink {
+  0%, 45%, 55%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes ear-wiggle-left {
+  0%, 100% {
+    transform: rotate(-15deg);
+  }
+  50% {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes ear-wiggle-right {
+  0%, 100% {
+    transform: rotate(15deg);
+  }
+  50% {
+    transform: rotate(20deg);
+  }
+}
+
+/* 状态动画 */
+.pet.idle {
+  animation: float 3s ease-in-out infinite;
+}
+
+.pet.walking {
+  animation: walk 0.5s steps(2) infinite;
+}
+
+.pet.sleeping .pet-head {
+  animation: sleep 2s ease-in-out infinite;
+}
+
+.pet.playing {
+  animation: bounce 0.6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes walk {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  50% {
+    transform: translateX(5px) rotate(5deg);
+  }
+}
+
+@keyframes sleep {
+  0%, 100% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1, 0.9);
+  }
+}
+
+/* 右键菜单 */
+#context-menu {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  padding: 5px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  min-width: 120px;
+}
+
+#context-menu.hidden {
+  display: none;
+}
+
+.menu-item {
+  padding: 8px 15px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #333;
+  transition: background 0.2s;
+}
+
+.menu-item:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.menu-divider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 5px 0;
+}
+
+/* 睡觉状态 */
+.pet.sleeping .eye {
+  height: 2px;
+  background: #333;
+}
+
+.pet.sleeping .mouth {
+  border-radius: 20px 20px 0 0;
+  border-top: 2px solid #333;
+  border-bottom: none;
+}
